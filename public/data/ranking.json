@@ -1,37 +1,61 @@
 {
-  "id": "2026-11-27T22-45-23",
-  "label": "Letzplay 27 de nov. 19:45",
-  "generatedAt": "2026-11-27T22:45:23.184Z",
+  "id": "2026-11-29T22-10-35",
+  "label": "Letzplay 29 de nov. 19:10",
+  "generatedAt": "2026-11-29T22:10:35.578Z",
   "source": "https://embed.letzplay.me/ibiaram/rankings/47608/table",
   "newMatches": [
-    10696185,
-    10380768
+    10913893
   ],
   "changes": [
     {
-      "name": "Luis Gustavo Oliveira da Silva",
-      "from": 30,
-      "to": 29
+      "name": "Franco Gonçales",
+      "from": 16,
+      "to": 7
     },
     {
-      "name": "Flávio Malta",
-      "from": 31,
-      "to": 30
+      "name": "Fabrício Costa",
+      "from": 7,
+      "to": 8
     },
     {
-      "name": "Edmur Terruel Manzano",
-      "from": 32,
-      "to": 31
+      "name": "Max D'angelo",
+      "from": 8,
+      "to": 9
     },
     {
-      "name": "Marcelo Alexandrino",
-      "from": 33,
-      "to": 32
+      "name": "Thiago Atilio",
+      "from": 9,
+      "to": 10
     },
     {
-      "name": "Felipe Uesugui Santana",
-      "from": 29,
-      "to": 33
+      "name": "Marco Tempesta",
+      "from": 10,
+      "to": 11
+    },
+    {
+      "name": "Marcos Nogueira",
+      "from": 11,
+      "to": 12
+    },
+    {
+      "name": "Douglas Kuada",
+      "from": 12,
+      "to": 13
+    },
+    {
+      "name": "Henrique Carelli",
+      "from": 13,
+      "to": 14
+    },
+    {
+      "name": "Sergio Trevisan",
+      "from": 14,
+      "to": 15
+    },
+    {
+      "name": "Lucas Claudio",
+      "from": 15,
+      "to": 16
     }
   ],
   "players": [
@@ -187,22 +211,47 @@
     },
     {
       "rank": 7,
-      "name": "Fabrício Costa",
+      "name": "Franco Gonçales",
       "status": "Ativo",
-      "games": 13,
-      "wins": 6,
-      "losses": 6,
-      "pct": 46.15,
-      "balance": 0,
+      "games": 8,
+      "wins": 5,
+      "losses": 2,
+      "pct": 62.5,
+      "balance": 3,
       "sets": {
-        "balance": -2,
-        "won": 10,
-        "lost": 12
+        "balance": 7,
+        "won": 9,
+        "lost": 2
       },
       "gamesStat": {
-        "balance": -16,
-        "won": 75,
-        "lost": 91
+        "balance": 27,
+        "won": 58,
+        "lost": 31
+      },
+      "tiebreaks": {
+        "balance": 0,
+        "won": 1,
+        "lost": 1
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Fabrício Costa",
+      "status": "Ativo",
+      "games": 14,
+      "wins": 6,
+      "losses": 7,
+      "pct": 42.86,
+      "balance": -1,
+      "sets": {
+        "balance": -4,
+        "won": 10,
+        "lost": 14
+      },
+      "gamesStat": {
+        "balance": -26,
+        "won": 77,
+        "lost": 103
       },
       "tiebreaks": {
         "balance": 0,
@@ -211,7 +260,7 @@
       }
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "Max D'angelo",
       "status": "Ativo",
       "games": 15,
@@ -236,7 +285,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "Thiago Atilio",
       "status": "Ativo",
       "games": 11,
@@ -261,7 +310,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 11,
       "name": "Marco Tempesta",
       "status": "Ativo",
       "games": 15,
@@ -286,7 +335,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 12,
       "name": "Marcos Nogueira",
       "status": "Ativo",
       "games": 13,
@@ -311,7 +360,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 13,
       "name": "Douglas Kuada",
       "status": "Ativo",
       "games": 15,
@@ -336,7 +385,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 14,
       "name": "Henrique Carelli",
       "status": "Ativo",
       "games": 15,
@@ -361,7 +410,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "name": "Sergio Trevisan",
       "status": "Ativo",
       "games": 6,
@@ -386,7 +435,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "name": "Lucas Claudio",
       "status": "Ativo",
       "games": 6,
@@ -408,31 +457,6 @@
         "balance": 0,
         "won": 0,
         "lost": 0
-      }
-    },
-    {
-      "rank": 16,
-      "name": "Franco Gonçales",
-      "status": "Ativo",
-      "games": 7,
-      "wins": 4,
-      "losses": 2,
-      "pct": 57.14,
-      "balance": 2,
-      "sets": {
-        "balance": 5,
-        "won": 7,
-        "lost": 2
-      },
-      "gamesStat": {
-        "balance": 17,
-        "won": 46,
-        "lost": 29
-      },
-      "tiebreaks": {
-        "balance": 0,
-        "won": 1,
-        "lost": 1
       }
     },
     {

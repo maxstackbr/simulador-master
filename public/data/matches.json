@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T22:45:23.184Z",
+  "updatedAt": "2026-11-29T22:10:35.578Z",
   "matches": [
     {
       "id": 10918897,
@@ -75,6 +75,47 @@
             },
             {
               "games": 5,
+              "tb": null
+            }
+          ]
+        }
+      ],
+      "played": true,
+      "wo": false
+    },
+    {
+      "id": 10913893,
+      "round": 10,
+      "date": "06/11/26",
+      "when": "Sexta, 06/11/26 às 05:00hs • Rápida",
+      "place": "Residencial Ibi Aram 1 - Beija-flor (caixa d’água)",
+      "players": [
+        {
+          "name": "Franco Gonçales",
+          "won": true,
+          "lost": false,
+          "sets": [
+            {
+              "games": 6,
+              "tb": null
+            },
+            {
+              "games": 6,
+              "tb": null
+            }
+          ]
+        },
+        {
+          "name": "Fabrício Costa",
+          "won": false,
+          "lost": true,
+          "sets": [
+            {
+              "games": 2,
+              "tb": null
+            },
+            {
+              "games": 0,
               "tb": null
             }
           ]
