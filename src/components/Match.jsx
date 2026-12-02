@@ -2,7 +2,7 @@ export default function Match({ match, onPickWinner }) {
   return (
     <article className={`match court-${match.court.id} ${match.winner ? 'match-done' : ''}`}>
       <header className="match-head">
-        <span className="match-time">{match.time}</span>
+        <span className="match-time">{match.dayLabel ? `${match.dayLabel} · ${match.time}` : match.time}</span>
         <span className="match-court">{match.court.name}</span>
       </header>
       {match.slots.map((slot, i) => {
