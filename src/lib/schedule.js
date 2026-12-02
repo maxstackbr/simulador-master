@@ -1,7 +1,8 @@
 // Definição fixa do chaveamento (Masters_2026_Chaves.png).
 // seeds = posições na chave (1..16). Semifinais/final referenciam ids de partidas.
-// Grade revista em 02/dez: A2 e A3 antecipados para sexta (restrições de Marinho e João);
-// A1 e A4 às 8h de sábado; semifinais da A juntas às 16h. `day` na partida sobrepõe o da fase.
+// Grade definitiva (Letzplay, 02/dez): A2 antecipado para 02/dez e A3 para sexta 11/dez (restrições
+// de Marinho e João); A1 e A4 às 8h de sábado; semifinais da A juntas às 16h. `day` na partida
+// sobrepõe o da fase.
 export const COURTS = {
   tucano: { id: 'tucano', name: 'Quadra Tucano' },
   beija: { id: 'beija', name: 'Quadra Beija-Flor' },
@@ -16,11 +17,11 @@ export const CATEGORIES = [
     rounds: [
       {
         name: 'Quartas de final',
-        day: 'Sexta 11 e sábado 12/dez',
+        day: '02, 11 e 12/dez',
         matches: [
           { id: 'A1', time: '08:00', court: 'tucano', seeds: [1, 8], day: 'Sáb 12/dez' },
-          { id: 'A2', time: 'a definir', court: 'beija', seeds: [4, 5], day: 'Sex 11/dez' },
-          { id: 'A3', time: 'a definir', court: 'tucano', seeds: [2, 7], day: 'Sex 11/dez' },
+          { id: 'A2', time: '20:00', court: 'tucano', seeds: [4, 5], day: 'Qua 02/dez' },
+          { id: 'A3', time: '19:00', court: 'tucano', seeds: [2, 7], day: 'Sex 11/dez' },
           { id: 'A4', time: '08:00', court: 'beija', seeds: [3, 6], day: 'Sáb 12/dez' },
         ],
       },
@@ -51,15 +52,15 @@ export const CATEGORIES = [
         matches: [
           { id: 'B1', time: '09:30', court: 'tucano', seeds: [9, 16] },
           { id: 'B2', time: '09:30', court: 'beija', seeds: [12, 13] },
-          { id: 'B3', time: '11:00', court: 'tucano', seeds: [10, 15] },
-          { id: 'B4', time: '11:00', court: 'beija', seeds: [11, 14] },
+          { id: 'B3', time: '11:00', court: 'beija', seeds: [10, 15] },
+          { id: 'B4', time: '11:00', court: 'tucano', seeds: [11, 14] },
         ],
       },
       {
         name: 'Semifinais',
         day: 'Sábado · 12/dez',
         matches: [
-          { id: 'B5', time: '13:00', court: 'tucano', from: ['B1', 'B2'] },
+          { id: 'B5', time: '14:00', court: 'tucano', from: ['B1', 'B2'] },
           { id: 'B6', time: '14:30', court: 'beija', from: ['B3', 'B4'] },
         ],
       },
