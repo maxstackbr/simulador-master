@@ -35,14 +35,14 @@ test('regra 3: chave A = 1º..8º e B = 9º..16º, nos confrontos da imagem', as
   expect(await names(page, 10)).toEqual(['Sergio Trevisan', 'Marcos Nogueira'])
 })
 
-test('horários e quadras da grade revista (A2 e A3 na sexta)', async ({ page }) => {
+test('horários e quadras da grade definitiva (Letzplay)', async ({ page }) => {
   const heads = await page.locator('.match-head').allTextContents()
   expect(heads).toEqual([
-    'Sáb 12/dez · 08:00Quadra Tucano', 'Sex 11/dez · a definirQuadra Beija-Flor',
-    'Sex 11/dez · a definirQuadra Tucano', 'Sáb 12/dez · 08:00Quadra Beija-Flor',
+    'Sáb 12/dez · 08:00Quadra Tucano', 'Qua 02/dez · 20:00Quadra Tucano',
+    'Sex 11/dez · 19:00Quadra Tucano', 'Sáb 12/dez · 08:00Quadra Beija-Flor',
     '16:00Quadra Tucano', '16:00Quadra Beija-Flor', '10:00Quadra Tucano',
-    '09:30Quadra Tucano', '09:30Quadra Beija-Flor', '11:00Quadra Tucano', '11:00Quadra Beija-Flor',
-    '13:00Quadra Tucano', '14:30Quadra Beija-Flor', '08:00Quadra Tucano',
+    '09:30Quadra Tucano', '09:30Quadra Beija-Flor', '11:00Quadra Beija-Flor', '11:00Quadra Tucano',
+    '14:00Quadra Tucano', '14:30Quadra Beija-Flor', '08:00Quadra Tucano',
   ])
 })
 

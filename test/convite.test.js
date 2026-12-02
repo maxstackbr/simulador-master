@@ -26,7 +26,7 @@ describe('convites do Master', () => {
   })
   it('primeiro jogo e final conforme a chave oficial', () => {
     expect(slotFor(1)).toMatchObject({ category: 'A', time: '08:00', court: 'Quadra Tucano', finalTime: '10:00' })
-    expect(slotFor(14)).toMatchObject({ category: 'B', time: '11:00', court: 'Quadra Beija-Flor', finalTime: '08:00' })
+    expect(slotFor(14)).toMatchObject({ category: 'B', time: '11:00', court: 'Quadra Tucano', finalTime: '08:00' })
     expect(slotFor(17)).toBeNull()
   })
   it('texto pessoal: primeiro nome, sem emoji, sem saudação de horário', () => {
