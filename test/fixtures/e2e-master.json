@@ -20,6 +20,9 @@
     "Alexandre Scarpato",
     "Hugo Branquinho"
   ],
+  "bloqueios": [
+    { "data": "2026-12-12", "quadra": "beija", "inicio": "07:00", "fim": "09:00" }
+  ],
   "jogos": {
     "A1": { "data": "2026-12-11", "hora": "07:00", "quadra": "tucano", "vencedor": "Ueslen Silva", "placar": "6/3 6/2" },
     "A2": { "data": "2026-12-02", "hora": "20:00", "quadra": "tucano", "vencedor": "André Di Celio", "placar": "6/4 6/2" },

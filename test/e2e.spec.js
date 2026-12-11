@@ -125,6 +125,8 @@ test('jogos por quadra: só oficiais, sem janelas livres nem alertas, com dias a
   await expect(beija.locator('.cs-game strong')).toHaveText(['B1 · 09:00', 'B6 · 14:30', 'A6 · 16:00'])
   await expect(sec.locator('.cs-now')).toHaveCount(2)
   await expect(sec).not.toContainText('livre')
+  await expect(beija.locator('.cs-block')).toHaveText('Ocupado')
+  await expect(beija.locator('.cs-game').first()).toHaveClass(/cs-cat-B/)
   await expect(sec.locator('.cs-past .cs-day')).toHaveCount(4)
   await expect(sec.locator('.cs-past .cs-day').first()).toBeHidden()
   // simulação na chave não muda a grade por quadra

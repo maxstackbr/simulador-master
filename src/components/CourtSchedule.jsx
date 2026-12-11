@@ -24,12 +24,22 @@ function Day({ day, now }) {
               ))}
             </div>
           </div>
-          {day.lanes.map(({ court, games }) => (
+          {day.lanes.map(({ court, games, blocks }) => (
             <div className="cs-lane" key={court.id}>
-              <span className={`cs-court court-${court.id}`}>{court.short}</span>
+              <span className="cs-court">{court.short}</span>
               <div className="cs-track">
                 {HOURS.map((h) => (
                   <i key={h} style={{ left: pos(h) }} />
+                ))}
+                {blocks.map((b) => (
+                  <div
+                    key={`b${b.start}`}
+                    className="cs-block"
+                    style={{ left: pos(b.start), width: `calc(${pos(b.end)} - ${pos(b.start)} - 2px)` }}
+                    title="Ocupado · indisponível"
+                  >
+                    Ocupado
+                  </div>
                 ))}
                 {games.map((g) => (
                   <div
@@ -58,13 +68,13 @@ function Day({ day, now }) {
   )
 }
 
-export default function CourtSchedule({ bracket }) {
+export default function CourtSchedule({ bracket, blocks = [] }) {
   const [now, setNow] = useState(nowInBrasilia)
   useEffect(() => {
     const t = setInterval(() => setNow(nowInBrasilia()), 60_000)
     return () => clearInterval(t)
   }, [])
-  const { upcoming, past } = courtDays(bracket, now.today)
+  const { upcoming, past } = courtDays(bracket, now.today, blocks)
   if (!upcoming.length && !past.length) return null
   return (
     <section className="courts" id="quadras">
@@ -74,6 +84,7 @@ export default function CourtSchedule({ bracket }) {
           <span className="legend-cat cs-cat-A">Categoria A</span>
           <span className="legend-cat cs-cat-B">Categoria B</span>
           <span className="legend-cat legend-done">Jogo realizado ✓</span>
+          <span className="legend-cat legend-block">Ocupado · indisponível</span>
         </div>
       </header>
       {upcoming.map((d) => (

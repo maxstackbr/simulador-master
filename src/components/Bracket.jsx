@@ -58,8 +58,8 @@ export default function Bracket({ bracket, onPickWinner }) {
         <Category key={cat.id} cat={cat} onPickWinner={onPickWinner} />
       ))}
       <div className="legend">
-        <span className="legend-item court-tucano">Quadra Tucano (bosque)</span>
-        <span className="legend-item court-beija">Quadra Beija-Flor (caixa d’água)</span>
+        <span className="legend-item court-tucano">Quadra Tucano</span>
+        <span className="legend-item court-beija">Quadra Beija-Flor</span>
       </div>
     </div>
   )

@@ -1,4 +1,4 @@
-import { COURTS } from './schedule.js'
+import { COURTS, dayLabel } from './schedule.js'
 
 // Ocupação das quadras para a seção pública "Jogos por quadra". O fim do jogo é uma estimativa
 // (DURATION) só para desenhar a barra; não aparece como horário.
@@ -11,10 +11,10 @@ export const toMin = (t) => {
 }
 
 /**
- * Agrupa os jogos por dia e quadra. today ("AAAA-MM-DD") separa os dias em próximos (hoje incluído)
+ * Agrupa os jogos (e os bloqueios de quadra, master.bloqueios) por dia e quadra. today ("AAAA-MM-DD") separa os dias em próximos (hoje incluído)
  * e passados. Devolve { upcoming: [dia], past: [dia] }, dia = { date, label, lanes: [{ court, games }] }.
  */
-export function courtDays(bracket, today) {
+export function courtDays(bracket, today, blocks = []) {
   const games = bracket.categories.flatMap((cat) =>
     cat.rounds.flatMap((r) =>
       r.matches
@@ -37,15 +37,19 @@ export function courtDays(bracket, today) {
         })),
     ),
   )
-  const dates = [...new Set(games.map((g) => g.date))].sort()
+  const dates = [...new Set([...games.map((g) => g.date), ...blocks.map((b) => b.data)])].sort()
   const days = dates.map((date) => {
     const ofDay = games.filter((g) => g.date === date)
     return {
       date,
-      label: ofDay[0].day,
+      label: dayLabel(date),
       lanes: Object.values(COURTS).map((court) => ({
         court,
         games: ofDay.filter((g) => g.court === court.id).sort((a, b) => a.start - b.start),
+        // Horário ocupado por outro uso da quadra: no público só aparece como "Ocupado".
+        blocks: blocks
+          .filter((b) => b.data === date && b.quadra === court.id)
+          .map((b) => ({ start: toMin(b.inicio), end: toMin(b.fim) })),
       })),
     }
   })
