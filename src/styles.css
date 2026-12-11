@@ -21,6 +21,8 @@
   --beija: #d97a1a;
   --beija-bg: #ffe6cc;
   --win: #0b7a93;
+  --cat-a: #257de0;
+  --cat-b: #00b894;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
@@ -41,6 +43,8 @@
   --beija: #ffb45c;
   --beija-bg: color-mix(in srgb, #ffb45c 14%, var(--surface-1));
   --win: #3dd6f5;
+  --cat-a: #338ced;
+  --cat-b: #00a888;
   color-scheme: dark;
 }
 *,
@@ -863,3 +867,164 @@ td.name {
   }
 }
 
+
+/* ---------- Jogos por quadra ---------- */
+.courts {
+  margin-top: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+.courts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.courts-head h2 {
+  font-size: 1.25rem;
+}
+.legend-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.legend-cat::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--cc) 22%, var(--surface-1));
+  border-left: 4px solid var(--cc);
+}
+.legend-done::before {
+  --cc: var(--muted);
+  background: repeating-linear-gradient(45deg, var(--line) 0 4px, transparent 4px 6px);
+}
+.cs-cat-A { --cc: var(--cat-a); }
+.cs-cat-B { --cc: var(--cat-b); }
+.courts > *,
+.cs-day {
+  min-width: 0;
+}
+.cs-day-title {
+  font-size: 0.9375rem;
+  margin-bottom: 0.375rem;
+}
+.cs-today {
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.0625rem 0.4rem;
+  border-radius: 999px;
+  vertical-align: 2px;
+}
+.cs-scroll {
+  overflow-x: auto;
+}
+.cs-grid {
+  min-width: 1000px;
+  padding-right: 1rem;
+}
+.cs-axis,
+.cs-lane {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+.cs-axis .cs-track {
+  height: 1.125rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+.cs-axis .cs-track span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.cs-lane {
+  margin-top: 0.375rem;
+}
+.cs-court {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-left: 4px solid var(--court-color);
+  padding-left: 0.4rem;
+}
+.cs-track {
+  position: relative;
+}
+.cs-lane .cs-track {
+  height: 3.25rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.cs-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--surface-2);
+}
+.cs-game {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--cc);
+  background: color-mix(in srgb, var(--cc) 22%, var(--surface-1));
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.cs-game strong {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+.cs-game span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+.cs-game:focus,
+.cs-game:hover {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.cs-done {
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--cc) 14%, var(--surface-1)) 0 6px, var(--surface-1) 6px 9px);
+}
+.cs-now {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #c0392b;
+}
+.cs-past summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.875rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.cs-past .cs-day {
+  margin-top: 0.75rem;
+  opacity: 0.75;
+}

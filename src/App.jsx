@@ -3,6 +3,7 @@ import { buildMaster } from './lib/bracket.js'
 import Header from './components/Header.jsx'
 import Bracket from './components/Bracket.jsx'
 import SimulationBar from './components/SimulationBar.jsx'
+import CourtSchedule from './components/CourtSchedule.jsx'
 
 const BASE = import.meta.env.BASE_URL
 // Em produção os dados vêm do GitHub (sem deploy a cada resultado); em dev, da pasta public/data.
@@ -41,6 +42,8 @@ export default function App() {
   }, [])
 
   const bracket = useMemo(() => (master ? buildMaster(master, winners) : null), [master, winners])
+  // A grade por quadra mostra só o oficial: a simulação não muda quem joga onde.
+  const official = useMemo(() => (master ? buildMaster(master) : null), [master])
 
   const setWinner = (matchId, name) =>
     setWinners((w) => {
@@ -69,6 +72,7 @@ export default function App() {
             <Bracket bracket={bracket} onPickWinner={setWinner} />
           </div>
         )}
+        {official && <CourtSchedule bracket={official} />}
       </main>
 
       <footer className="footer">

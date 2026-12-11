@@ -13,7 +13,10 @@ Desde o fechamento do ranking (1º/dez) os classificados estão definidos e os j
 mostra só as chaves A e B (sem tabela de ranking, trocas de posição ou desistências):
 - dia, hora e quadra de cada jogo, e o placar por set dos jogos já realizados (travados, marcados "Resultado oficial");
 - **simulação**: nos jogos que ainda vão acontecer, toque no vencedor; ele avança até a final e o campeão aparece como
-  "simulado". Tocar de novo desfaz. Fica salvo no navegador (localStorage) e "Limpar simulação" zera.
+  "simulado". Tocar de novo desfaz. Fica salvo no navegador (localStorage) e "Limpar simulação" zera;
+- **Jogos por quadra**: linha do tempo de cada dia (7h–22h) com os jogos oficiais em cada quadra, por categoria, e a hora
+  atual no dia de hoje; dias anteriores recolhidos. Sem janelas livres nem alertas de folga, que são da visão do
+  organizador (fica fora do repositório). A barra usa 1h30 por jogo só para o desenho (`src/lib/courts.js`).
 
 ## Resultados e grade do Master (`public/data/master.json`)
 Fonte do site (lido do GitHub, como os demais dados: **lançar resultado ou mudar horário não exige deploy**, só commit na `main`).
@@ -62,7 +65,8 @@ npm run build:site          # build com base /ranking/ e copia para ../site-maxs
 - `src/lib/schedule.js` — confrontos fixos das chaves A e B e quadras
 - `src/lib/bracket.js` — monta as chaves com resultados oficiais (`master.json`) e simulados; leitura do placar
 - `src/lib/parseRanking.js` — leitura do xlsx (SheetJS), só no plano B
-- `src/components/` — Header, Bracket, Match, SimulationBar, ThemeToggle
+- `src/lib/courts.js` — jogos agrupados por dia e quadra para a seção "Jogos por quadra"
+- `src/components/` — Header, Bracket, Match, SimulationBar, CourtSchedule, ThemeToggle
 - `scripts/sync-letzplay.mjs` — leitura com Playwright, detecção de mudanças, gravação e resumo
 - `scripts/send-email.mjs` · `scripts/send-telegram.mjs` — notificações (Resend, Telegram)
 - `scripts/watchdog.mjs` · `scripts/lib/watchdog.js` — vigia: cancela e avisa execução do sync presa
