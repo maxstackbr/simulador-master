@@ -14,10 +14,10 @@ mostra só as chaves A e B (sem tabela de ranking, trocas de posição ou desist
 - dia, hora e quadra de cada jogo, e o placar por set dos jogos já realizados (travados, marcados "Resultado oficial");
 - **simulação**: nos jogos que ainda vão acontecer, toque no vencedor; ele avança até a final e o campeão aparece como
   "simulado". Tocar de novo desfaz. Fica salvo no navegador (localStorage) e "Limpar simulação" zera;
-- **Jogos por quadra**: linha do tempo de cada dia (7h–22h) com os jogos oficiais em cada quadra, por categoria, e a hora
-  atual no dia de hoje; dias anteriores recolhidos; horários bloqueados como "Ocupado". Cor = categoria (A violeta, B
-  verde-água); a quadra é identificada pela linha, para não confundir com o azul/laranja das quadras na chave. Sem janelas livres nem alertas de folga, que são da visão do
-  organizador (fica fora do repositório). A barra usa 1h30 por jogo só para o desenho (`src/lib/courts.js`).
+- **Jogos por quadra**: agenda no formato do PDF de programação, com uma coluna por quadra (cabeçalho fixo ao rolar) e
+  uma linha por horário em cada dia; jogo em andamento destacado (hora de Brasília), dias anteriores recolhidos,
+  horários bloqueados como "Ocupado · indisponível". Cor = categoria (A violeta, B verde-água). Sem janelas livres nem
+  alertas de folga: a linha do tempo com essas informações é a visão do organizador, fora do repositório.
 
 ## Resultados e grade do Master (`public/data/master.json`)
 Fonte do site (lido do GitHub, como os demais dados: **lançar resultado ou mudar horário não exige deploy**, só commit na `main`).
