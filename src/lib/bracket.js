@@ -1,105 +1,98 @@
-import { CATEGORIES, COURTS } from './schedule.js'
-
-export const TOTAL_SLOTS = 16
+import { CATEGORIES, COURTS, dayLabel } from './schedule.js'
 
 /**
- * Aplica trocas de posição simuladas ([nomeA, nomeB], em ordem) à lista ordenada
- * por colocação. Em cada troca, o jogador de posição mais baixa assume a posição do
- * de posição mais alta, e este (com quem estava entre os dois) cai uma posição.
- * Devolve jogadores com rank = posição simulada e originalRank.
+ * Lê um placar do ponto de vista do vencedor ("6/3 6/2", "7/6(4) 3/6 10/8") e devolve os sets como
+ * [{ w, l, tb }]. Aceita "/" ou "-" entre os games; o tie-break entre parênteses é opcional.
  */
-export function applySwaps(players, swaps = []) {
-  const list = [...players].sort((a, b) => a.rank - b.rank).map((p) => ({ ...p, originalRank: p.originalRank ?? p.rank }))
-  for (const [a, b] of swaps) {
-    const i = list.findIndex((p) => p.name === a)
-    const j = list.findIndex((p) => p.name === b)
-    if (i < 0 || j < 0 || i === j) continue
-    const [top, bottom] = i < j ? [i, j] : [j, i]
-    const [climber] = list.splice(bottom, 1)
-    list.splice(top, 0, climber)
-  }
-  return list.map((p, i) => ({ ...p, rank: i + 1 }))
-}
-
-const isActive = (p) => !p.status || /^ativ/i.test(String(p.status).trim())
-
-/** Jogadores com quem `name` pode trocar: qualquer outro jogador ativo e não desistente. */
-export function swapTargets(orderedPlayers, name, withdrawn = new Set()) {
-  if (!orderedPlayers.some((p) => p.name === name)) return []
-  return orderedPlayers.filter((p) => p.name !== name && isActive(p) && !withdrawn.has(p.name))
+export function parseScore(text) {
+  if (!text) return []
+  return String(text)
+    .trim()
+    .split(/[\s,]+/)
+    .map((s) => /^(\d+)\s*[/-]\s*(\d+)(?:\((\d+)\))?$/.exec(s))
+    .filter(Boolean)
+    .map(([, w, l, tb]) => ({ w: Number(w), l: Number(l), tb: tb == null ? null : Number(tb) }))
 }
 
 /**
- * Lista elegível em ordem de colocação, descartando inativos e desistentes,
- * e atribui as vagas 1..16 (seed). Regra 3 e 4 do regulamento.
+ * Monta as chaves a partir dos dados oficiais (master.json) e dos vencedores simulados.
+ * master: { jogadores: [nome do 1º, ..., nome do 16º], jogos: { [id]: { data, hora, quadra, vencedor?, placar?, wo? } } }
+ * simWinners: { [matchId]: nome } — só vale em jogo sem resultado oficial.
+ * Resultado oficial sempre prevalece; um vencedor simulado que não está mais no jogo é ignorado.
  */
-export function seedPlayers(players, withdrawn = new Set()) {
-  return [...players]
-    .sort((a, b) => a.rank - b.rank)
-    .filter((p) => isActive(p) && !withdrawn.has(p.name))
-    .slice(0, TOTAL_SLOTS)
-    .map((p, i) => ({ ...p, seed: i + 1 }))
-}
+export function buildMaster(master, simWinners = {}) {
+  const names = master?.jogadores ?? []
+  const games = master?.jogos ?? {}
+  const bySeed = new Map(names.map((name, i) => [i + 1, name ? { name, seed: i + 1 } : null]))
+  const resolved = {}
 
-/**
- * Monta as categorias/partidas a partir do ranking e do estado de simulação.
- * winners: { [matchId]: playerName }
- */
-export function buildBracket(players, { withdrawn = new Set(), winners = {}, swaps = [] } = {}) {
-  const ordered = applySwaps(players, swaps)
-  const seeds = seedPlayers(ordered, withdrawn)
-  const bySeed = new Map(seeds.map((s) => [s.seed, s]))
-  const resolved = {} // matchId -> match já calculada
-
-  const categories = CATEGORIES.map((cat) => ({
-    id: cat.id,
-    name: cat.name,
-    subtitle: cat.subtitle,
-    players: cat.seeds.map((s) => bySeed.get(s) ?? null),
-    rounds: cat.rounds.map((round, roundIdx) => ({
+  const categories = CATEGORIES.map((cat) => {
+    const rounds = cat.rounds.map((round, roundIdx) => ({
       name: round.name,
-      day: round.day,
       matches: round.matches.map((m, mIdx) => {
+        const info = games[m.id] ?? {}
         const slots = m.seeds
-          ? m.seeds.map((seed) => ({
-              seed,
-              player: bySeed.get(seed) ?? null,
-              label: `${seed}º colocado`,
-            }))
+          ? m.seeds.map((seed) => ({ seed, player: bySeed.get(seed) ?? null, label: `${seed}º colocado` }))
           : m.from.map((srcId, i) => {
               const src = resolved[srcId]
-              const srcLabel = roundIdx === 1 ? `QF${(mIdx * 2) + i + 1}` : `SF${i + 1}`
-              const player = src?.winner ? src.slots.find((s) => s.player?.name === src.winner)?.player : null
-              return { seed: player?.seed ?? null, player: player ?? null, label: `Vencedor ${srcLabel}`, from: srcId }
+              const player = src?.winner ? src.slots.find((s) => s.player?.name === src.winner)?.player ?? null : null
+              const num = roundIdx === 1 ? mIdx * 2 + i + 1 : i + 5
+              return { seed: player?.seed ?? null, player, label: `Vencedor do jogo ${num}`, from: srcId }
             })
 
         const present = slots.filter((s) => s.player)
+        const inMatch = (name) => present.some((s) => s.player.name === name)
         let winner = null
-        let walkover = false
-        if (m.seeds && present.length === 1) {
-          winner = present[0].player.name
-          walkover = true
-        } else if (present.length === 2 && present.some((s) => s.player.name === winners[m.id])) {
-          winner = winners[m.id]
+        let official = false
+        if (info.vencedor && inMatch(info.vencedor)) {
+          winner = info.vencedor
+          official = true
+        } else if (m.seeds && present.length === 1) {
+          winner = present[0].player.name // vaga vazia: W.O.
+          official = true
+        } else if (present.length === 2 && inMatch(simWinners[m.id])) {
+          winner = simWinners[m.id]
         }
 
+        const sets = official ? parseScore(info.placar) : []
         const match = {
           id: m.id,
-          time: m.time,
-          court: COURTS[m.court],
+          number: Number(m.id.slice(1)),
+          day: dayLabel(info.data),
+          date: info.data ?? null,
+          time: info.hora ?? '',
+          court: COURTS[info.quadra] ?? null,
           roundName: round.name,
-          day: m.day ?? round.day,
-          dayLabel: m.day ?? null,
-          slots,
+          slots: slots.map((s) => ({
+            ...s,
+            games: sets.map((set) => (s.player && s.player.name === winner ? { g: set.w, tb: set.w < set.l ? set.tb : null } : { g: set.l, tb: set.l < set.w ? set.tb : null })),
+          })),
           winner,
-          walkover,
-          playable: present.length === 2,
+          official,
+          simulated: Boolean(winner) && !official,
+          walkover: official && (Boolean(info.wo) || present.length === 1),
+          playable: present.length === 2 && !official,
         }
         resolved[m.id] = match
         return match
       }),
-    })),
-  }))
+    }))
+    const final = rounds[rounds.length - 1].matches[0]
+    return {
+      id: cat.id,
+      name: cat.name,
+      subtitle: cat.subtitle,
+      rounds,
+      champion: final.winner,
+      championOfficial: final.official,
+    }
+  })
 
-  return { seeds, categories, players: ordered, withdrawn: [...withdrawn], swaps }
+  const all = categories.flatMap((c) => c.rounds.flatMap((r) => r.matches))
+  return {
+    categories,
+    playedCount: all.filter((m) => m.official).length,
+    totalCount: all.length,
+    simulatedCount: all.filter((m) => m.simulated).length,
+  }
 }

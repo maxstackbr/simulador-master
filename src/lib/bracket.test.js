@@ -1,138 +1,64 @@
 import { describe, it, expect } from 'vitest'
-import { buildBracket, seedPlayers } from './bracket.js'
+import { buildMaster, parseScore } from './bracket.js'
 
-const mk = (n) =>
-  Array.from({ length: n }, (_, i) => ({ rank: i + 1, name: `P${i + 1}`, status: 'Ativo' }))
+const players = Array.from({ length: 16 }, (_, i) => `P${i + 1}`)
+const mk = (jogos = {}) => ({ jogadores: players, jogos })
+const match = (b, id) => b.categories.flatMap((c) => c.rounds.flatMap((r) => r.matches)).find((m) => m.id === id)
+const names = (m) => m.slots.map((s) => s.player?.name ?? null)
 
-describe('seedPlayers', () => {
-  it('atribui vagas 1..16 aos 16 primeiros ativos', () => {
-    const seeds = seedPlayers(mk(20), new Set())
-    expect(seeds.length).toBe(16)
-    expect(seeds[0].name).toBe('P1')
-    expect(seeds[15].name).toBe('P16')
-    expect(seeds[15].seed).toBe(16)
-  })
-
-  it('desistência: todos abaixo sobem e o 17º entra', () => {
-    const seeds = seedPlayers(mk(20), new Set(['P3']))
-    expect(seeds.map((s) => s.name)).toEqual([
-      'P1','P2','P4','P5','P6','P7','P8','P9','P10','P11','P12','P13','P14','P15','P16','P17',
-    ])
-    expect(seeds[2].seed).toBe(3)
-    expect(seeds[2].rank).toBe(4)
-  })
-
-  it('ignora jogadores com situação diferente de Ativo', () => {
-    const players = mk(20)
-    players[0].status = 'Inativo'
-    const seeds = seedPlayers(players, new Set())
-    expect(seeds[0].name).toBe('P2')
-  })
-
-  it('com menos de 16 elegíveis deixa vagas vazias', () => {
-    const seeds = seedPlayers(mk(10), new Set())
-    expect(seeds.length).toBe(10)
+describe('parseScore', () => {
+  it('lê sets do ponto de vista do vencedor, com tie-break opcional', () => {
+    expect(parseScore('6/3 6/2')).toEqual([{ w: 6, l: 3, tb: null }, { w: 6, l: 2, tb: null }])
+    expect(parseScore('7-6(4) 3/6 10/8')).toEqual([{ w: 7, l: 6, tb: 4 }, { w: 3, l: 6, tb: null }, { w: 10, l: 8, tb: null }])
+    expect(parseScore('')).toEqual([])
   })
 })
 
-describe('buildBracket', () => {
-  it('monta A com 1x8 e B com 9x16', () => {
-    const b = buildBracket(mk(20), { withdrawn: new Set(), winners: {} })
-    const A1 = b.categories[0].rounds[0].matches[0]
-    expect(A1.slots.map((s) => s.player.name)).toEqual(['P1', 'P8'])
-    const B1 = b.categories[1].rounds[0].matches[0]
-    expect(B1.slots.map((s) => s.player.name)).toEqual(['P9', 'P16'])
+describe('buildMaster', () => {
+  it('confrontos fixos: A 1x8, 4x5, 2x7, 3x6 e B 9x16, 12x13, 10x15, 11x14', () => {
+    const b = buildMaster(mk())
+    expect(['A1', 'A2', 'A3', 'A4'].map((id) => names(match(b, id)))).toEqual([['P1', 'P8'], ['P4', 'P5'], ['P2', 'P7'], ['P3', 'P6']])
+    expect(['B1', 'B2', 'B3', 'B4'].map((id) => names(match(b, id)))).toEqual([['P9', 'P16'], ['P12', 'P13'], ['P10', 'P15'], ['P11', 'P14']])
   })
 
-  it('vencedor avança para a semifinal e final', () => {
-    const b = buildBracket(mk(20), {
-      withdrawn: new Set(),
-      winners: { A1: 'P8', A2: 'P4', A5: 'P8' },
-    })
-    const [qf, sf, fin] = b.categories[0].rounds
-    expect(sf.matches[0].slots.map((s) => s.player?.name)).toEqual(['P8', 'P4'])
-    expect(fin.matches[0].slots[0].player?.name).toBe('P8')
-    expect(fin.matches[0].slots[1].player).toBeNull()
-    expect(fin.matches[0].slots[1].label).toBe('Vencedor SF2')
-    expect(qf.matches[0].winner).toBe('P8')
+  it('resultado oficial avança o vencedor, trava o jogo e distribui os games por jogador', () => {
+    const b = buildMaster(mk({ A2: { vencedor: 'P5', placar: '6/4 3/6 10/7' } }))
+    const a2 = match(b, 'A2')
+    expect(a2).toMatchObject({ winner: 'P5', official: true, playable: false })
+    expect(a2.slots[0].games.map((g) => g.g)).toEqual([4, 6, 7])
+    expect(a2.slots[1].games.map((g) => g.g)).toEqual([6, 3, 10])
+    expect(names(match(b, 'A5'))).toEqual([null, 'P5'])
+    expect(b.playedCount).toBe(1)
   })
 
-  it('vencedor inválido (jogador saiu da chave) é ignorado', () => {
-    const b = buildBracket(mk(20), {
-      withdrawn: new Set(['P8']),
-      winners: { A1: 'P8' },
-    })
-    const A1 = b.categories[0].rounds[0].matches[0]
-    expect(A1.winner).toBeNull()
-    expect(A1.slots[1].player.name).toBe('P9')
+  it('oficial prevalece sobre simulado; simulado só vale com os dois jogadores definidos', () => {
+    const b = buildMaster(mk({ A1: { vencedor: 'P1', placar: '6/0 6/0' } }), { A1: 'P8', A2: 'P4', A5: 'P4', A6: 'P2' })
+    expect(match(b, 'A1').winner).toBe('P1')
+    expect(match(b, 'A5')).toMatchObject({ winner: 'P4', simulated: true })
+    expect(match(b, 'A6').winner).toBeNull() // A3 e A4 sem vencedor
+    expect(b.simulatedCount).toBe(2)
   })
 
-  it('vaga vazia vira W.O. e o adversário avança automaticamente', () => {
-    const b = buildBracket(mk(15), { withdrawn: new Set(), winners: {} })
-    const B1 = b.categories[1].rounds[0].matches[0] // 9 x 16
-    expect(B1.slots[1].player).toBeNull()
-    expect(B1.winner).toBe('P9')
-    expect(B1.walkover).toBe(true)
-  })
-})
-
-import { applySwaps, swapTargets } from './bracket.js'
-
-describe('applySwaps', () => {
-  it('quem sobe assume a posição do de cima, que cai só uma posição', () => {
-    const out = applySwaps(mk(20), [['P7', 'P3']])
-    expect(out.map((p) => p.name).slice(0, 8)).toEqual(['P1', 'P2', 'P7', 'P3', 'P4', 'P5', 'P6', 'P8'])
-    expect(out[2].rank).toBe(3)
-    expect(out[2].originalRank).toBe(7)
-    expect(out[3].name).toBe('P3')
-    expect(out[3].rank).toBe(4)
-    expect(out[3].originalRank).toBe(3)
-    expect(out[0].originalRank).toBe(1)
+  it('vencedor simulado que saiu do jogo é ignorado', () => {
+    const b = buildMaster(mk(), { A2: 'P4', A5: 'P5' })
+    expect(match(b, 'A5').winner).toBeNull()
   })
 
-  it('a ordem do clique não importa: sempre sobe o de posição mais baixa', () => {
-    expect(applySwaps(mk(20), [['P3', 'P7']]).map((p) => p.name)).toEqual(applySwaps(mk(20), [['P7', 'P3']]).map((p) => p.name))
+  it('campeão oficial x simulado', () => {
+    const sim = buildMaster(mk(), { B1: 'P9', B2: 'P12', B5: 'P9', B3: 'P10', B4: 'P11', B6: 'P10', B7: 'P10' })
+    expect(sim.categories[1]).toMatchObject({ champion: 'P10', championOfficial: false })
+    const off = buildMaster(mk({ B1: { vencedor: 'P9' }, B2: { vencedor: 'P12' }, B3: { vencedor: 'P10' }, B4: { vencedor: 'P11' }, B5: { vencedor: 'P9' }, B6: { vencedor: 'P10' }, B7: { vencedor: 'P9', placar: '6/1 6/1' } }))
+    expect(off.categories[1]).toMatchObject({ champion: 'P9', championOfficial: true })
   })
 
-  it('jogadores vizinhos simplesmente trocam de lugar', () => {
-    const out = applySwaps(mk(20), [['P5', 'P4']])
-    expect(out.map((p) => p.name).slice(2, 6)).toEqual(['P3', 'P5', 'P4', 'P6'])
+  it('vaga vazia vira W.O. oficial; wo: true também marca W.O.', () => {
+    const b = buildMaster({ jogadores: players.slice(0, 15), jogos: { A1: { vencedor: 'P8', wo: true } } })
+    expect(match(b, 'B1')).toMatchObject({ winner: 'P9', official: true, walkover: true })
+    expect(match(b, 'A1')).toMatchObject({ winner: 'P8', walkover: true })
   })
 
-  it('aplica trocas em sequência sobre a ordem já alterada', () => {
-    const out = applySwaps(mk(20), [['P7', 'P3'], ['P7', 'P1'], ['P10', 'P7']])
-    expect(out.map((p) => p.name).slice(0, 10)).toEqual(['P10', 'P7', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P8', 'P9'])
-  })
-
-  it('ignora troca com nome inexistente', () => {
-    const out = applySwaps(mk(20), [['P7', 'Zé']])
-    expect(out[6].name).toBe('P7')
-  })
-
-  it('troca reflete no chaveamento', () => {
-    const b = buildBracket(mk(20), { swaps: [['P17', 'P16']] })
-    const B1 = b.categories[1].rounds[0].matches[0]
-    expect(B1.slots[1].player.name).toBe('P17')
-    expect(b.players[15].name).toBe('P17')
-  })
-})
-
-describe('swapTargets', () => {
-  it('devolve todos os outros jogadores, acima e abaixo, sem limite de distância', () => {
-    const t = swapTargets(mk(20), 'P9')
-    expect(t).toHaveLength(19)
-    expect(t.map((p) => p.name)).toContain('P1')
-    expect(t.map((p) => p.name)).toContain('P20')
-    expect(t.map((p) => p.name)).not.toContain('P9')
-  })
-  it('o 1º também pode trocar (com quem está abaixo)', () => {
-    expect(swapTargets(mk(20), 'P1')).toHaveLength(19)
-  })
-  it('exclui inativos e desistentes', () => {
-    const players = mk(5).map((p) => (p.name === 'P2' ? { ...p, status: 'Inativo' } : p))
-    expect(swapTargets(players, 'P1', new Set(['P4'])).map((p) => p.name)).toEqual(['P3', 'P5'])
-  })
-  it('nome inexistente não tem alvos', () => {
-    expect(swapTargets(mk(5), 'Zé')).toEqual([])
+  it('dia, hora e quadra vêm dos dados', () => {
+    const b = buildMaster(mk({ A3: { data: '2026-12-11', hora: '19:00', quadra: 'beija' } }))
+    expect(match(b, 'A3')).toMatchObject({ day: 'Sex 11/dez', time: '19:00', court: { id: 'beija' } })
   })
 })

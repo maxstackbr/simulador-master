@@ -368,6 +368,13 @@ main {
   border: 1px solid var(--accent);
   border-radius: var(--radius);
 }
+.champion-sim {
+  border-style: dashed;
+}
+.champion small {
+  font-weight: 400;
+  color: var(--muted);
+}
 .bracket {
   display: grid;
   gap: 1.25rem;
@@ -422,6 +429,13 @@ main {
   background: var(--court-bg);
   font-size: 0.75rem;
 }
+.match-head {
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+.match-head > span {
+  white-space: nowrap;
+}
 .match-time {
   font-family: var(--font-mono);
   font-weight: 600;
@@ -452,7 +466,7 @@ main {
   cursor: default;
 }
 .slot-seed {
-  flex: 0 0 1.75rem;
+  flex: 0 0 2rem;
   height: 1.75rem;
   display: inline-grid;
   place-items: center;
@@ -503,11 +517,44 @@ main {
   text-decoration: line-through;
   text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
 }
-.match-wo {
+.match-note {
   padding: 0.25rem 0.75rem 0.5rem;
   font-size: 0.75rem;
   color: var(--muted);
   font-family: var(--font-mono);
+}
+.match-note-official {
+  color: var(--win);
+}
+.match-note-sim {
+  color: var(--accent);
+}
+.match-simulated {
+  border-style: dashed;
+  border-left-style: solid;
+}
+.match-num {
+  color: var(--muted);
+  font-weight: 500;
+}
+.slot-sets {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.slot-set {
+  min-width: 1.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.slot-set sup {
+  font-size: 0.625rem;
+  margin-left: 1px;
+}
+.slot-loser .slot-set {
+  font-weight: 400;
 }
 
 .legend {
@@ -531,31 +578,6 @@ main {
   border-left: 3px solid var(--court-color);
 }
 
-/* Layout: ranking + chave juntos */
-.layout {
-  display: grid;
-  gap: 1rem;
-}
-.layout-bracket {
-  scroll-margin-top: 1rem;
-}
-.layout-ranking {
-  scroll-margin-top: 1rem;
-}
-@media (min-width: 1100px) {
-  .layout {
-    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
-  }
-  .layout-ranking {
-    position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
-    overflow: auto;
-  }
-}
-
 /* Chave sempre da esquerda para a direita; no celular rola na horizontal */
 .bracket-scroll {
   overflow-x: auto;
@@ -572,7 +594,7 @@ main {
   }
 }
 .bracket {
-  grid-template-columns: repeat(3, minmax(230px, 1fr));
+  grid-template-columns: repeat(3, minmax(270px, 1fr));
   gap: 2.5rem;
   min-width: 46rem;
 }
@@ -841,27 +863,3 @@ td.name {
   }
 }
 
-/* Botão flutuante (mobile) para pular entre ranking e chave */
-.jump {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-  font-size: 0.875rem;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-@media (min-width: 1100px) {
-  .jump {
-    display: none;
-  }
-}

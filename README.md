@@ -8,15 +8,22 @@ Visual segue a marca Max Stack (tokens de `site-maxstack`).
 Specs: `docs/superpowers/specs/2026-10-18-simulador-chaveamento-design.md` (regras e interface) e
 `docs/superpowers/specs/2026-10-18-sync-letzplay-notificacoes-design.md` (sincronização, notificações e decisões).
 
-## O que dá para simular
-Ranking e chave ficam na mesma tela (no celular, empilhados, com botão para pular de um ao outro).
-- **Trocas de posição**: na tabela, toque num jogador e depois em qualquer outro jogador ativo (acima ou abaixo):
-  o de posição mais baixa assume a posição do mais alto, que cai uma posição (junto com quem estava entre os dois).
-  As trocas se acumulam.
-- **Desistências**: botão "Desiste" na linha. Todos abaixo sobem uma posição; o 9º vira A, o 17º entra na B (regra 4).
-- **Resultados**: na chave, toque no vencedor; ele avança até a final. Vaga vazia = W.O., avança automaticamente.
-- Tudo fica salvo no navegador (localStorage); a barra de simulação mostra a contagem e zera tudo.
-- Seletor de versão no cabeçalho: qualquer classificação já publicada pode ser carregada e simulada.
+## O que o site mostra
+Desde o fechamento do ranking (1º/dez) os classificados estão definidos e os jogos estão em andamento, então o site
+mostra só as chaves A e B (sem tabela de ranking, trocas de posição ou desistências):
+- dia, hora e quadra de cada jogo, e o placar por set dos jogos já realizados (travados, marcados "Resultado oficial");
+- **simulação**: nos jogos que ainda vão acontecer, toque no vencedor; ele avança até a final e o campeão aparece como
+  "simulado". Tocar de novo desfaz. Fica salvo no navegador (localStorage) e "Limpar simulação" zera.
+
+## Resultados e grade do Master (`public/data/master.json`)
+Fonte do site (lido do GitHub, como os demais dados: **lançar resultado ou mudar horário não exige deploy**, só commit na `main`).
+- `jogadores`: os 16 classificados na ordem final (índice 0 = 1º). A = 1º–8º, B = 9º–16º; confrontos fixos em `src/lib/schedule.js`.
+- `jogos.A1`…`B7`: `data` (AAAA-MM-DD), `hora`, `quadra` (`tucano` | `beija`) e, depois do jogo, `vencedor` (nome igual ao
+  de `jogadores`), `placar` do ponto de vista do vencedor (`"6/3 6/2"`, `"7/6(4) 3/6 10/8"`) e `wo: true` para W.O.
+- Atualize também `atualizadoEm` (aparece no topo). `npm test` confere o arquivo: nomes, vencedor no jogo, quadra sem
+  dois jogos ao mesmo tempo e semis depois das quartas.
+- O Letzplay (`letzplay.me/places/ibiaram/tourneys/73935`, torneios 499492 e 499493) não tem leitura automática das
+  chaves: a página de chave fica atrás do desafio da Cloudflare. Copie de lá à mão.
 
 ## Como os dados chegam ao site
 ```mermaid
@@ -121,10 +128,10 @@ npm run build:site          # build com base /ranking/ e copia para ../site-maxs
 ```
 
 ## Estrutura
-- `src/lib/schedule.js` — confrontos, horários e quadras (dados da imagem oficial)
-- `src/lib/bracket.js` — regras: trocas, desistências, vagas, avanço de vencedores
+- `src/lib/schedule.js` — confrontos fixos das chaves A e B e quadras
+- `src/lib/bracket.js` — monta as chaves com resultados oficiais (`master.json`) e simulados; leitura do placar
 - `src/lib/parseRanking.js` — leitura do xlsx (SheetJS), só no plano B
-- `src/components/` — Header, RankingTable, Bracket, Match, SimulationBar, ThemeToggle, JumpButton
+- `src/components/` — Header, Bracket, Match, SimulationBar, ThemeToggle
 - `scripts/sync-letzplay.mjs` — leitura com Playwright, detecção de mudanças, gravação e resumo
 - `scripts/send-email.mjs` · `scripts/send-telegram.mjs` — notificações (Resend, Telegram)
 - `scripts/watchdog.mjs` · `scripts/lib/watchdog.js` — vigia: cancela e avisa execução do sync presa
@@ -132,6 +139,6 @@ npm run build:site          # build com base /ranking/ e copia para ../site-maxs
 - `scripts/lib/letzplay.js` — parser do embed, diff de posições e texto para WhatsApp
 - `scripts/lib/version.js` — grava versão (atual + histórico + índice) · `scripts/lib/telegram.js` — mensagem do Telegram
   · `scripts/lib/html.js` — decodificação de entidades
-- `public/data/` — `ranking.json`, `index.json`, `history/`, `matches.json` (fonte do site em produção)
-- `test/e2e.spec.js` — regras e telas, contra o snapshot fixo `test/fixtures/e2e-*.json` (os dados reais mudam sozinhos)
+- `public/data/` — `master.json` (fonte do site), e `ranking.json`, `index.json`, `history/`, `matches.json` (sync do ranking)
+- `test/e2e.spec.js` — regras e telas, contra o snapshot fixo `test/fixtures/e2e-master.json` (os dados reais mudam sozinhos)
   · `test/letzplay.test.js`, `test/telegram.test.js`, `test/watchdog.test.js` — parser, Telegram e vigia · `test/fixtures/letzplay-*.html` — HTML real do Letzplay (tabela, jogos, um W.O.)

@@ -1,7 +1,11 @@
 // Mensagem individual pedindo a confirmação prévia de cada classificado para o Master.
 // Texto sem emoji e sem formatação, no tom de uma mensagem pessoal: vai do Telegram para o
 // WhatsApp de cada atleta, um por um. Sem "bom dia"/"boa tarde": pode ser enviada a qualquer hora.
+import { readFileSync } from 'node:fs'
 import { CATEGORIES, COURTS } from '../../src/lib/schedule.js'
+
+// Dia, hora e quadra de cada jogo ficam em public/data/master.json.
+const JOGOS = JSON.parse(readFileSync(new URL('../../public/data/master.json', import.meta.url), 'utf8')).jogos
 
 // "08:00" → "8h", "09:30" → "9h30"
 export const fmtHour = (t) => {
@@ -13,11 +17,11 @@ export const firstName = (name) => name.trim().split(/\s+/)[0]
 
 /** Categoria e primeiro jogo (quartas) para a posição de hoje. */
 export function slotFor(rank) {
-  const cat = CATEGORIES.find((c) => c.seeds.includes(rank))
+  const cat = CATEGORIES.find((c) => c.rounds[0].matches.some((m) => m.seeds.includes(rank)))
   if (!cat) return null
-  const match = cat.rounds[0].matches.find((m) => m.seeds.includes(rank))
-  const final = cat.rounds.at(-1).matches[0]
-  return { category: cat.id, time: match.time, court: COURTS[match.court].name, finalTime: final.time }
+  const match = JOGOS[cat.rounds[0].matches.find((m) => m.seeds.includes(rank)).id]
+  const final = JOGOS[cat.rounds.at(-1).matches[0].id]
+  return { category: cat.id, time: match.hora, court: COURTS[match.quadra].name, finalTime: final.hora }
 }
 
 // Sem posição, categoria, horário ou quadra: a organização ainda pode ajustar a chave.
