@@ -15,7 +15,8 @@ mostra só as chaves A e B (sem tabela de ranking, trocas de posição ou desist
 - **simulação**: nos jogos que ainda vão acontecer, toque no vencedor; ele avança até a final e o campeão aparece como
   "simulado". Tocar de novo desfaz. Fica salvo no navegador (localStorage) e "Limpar simulação" zera;
 - **Jogos por quadra**: linha do tempo de cada dia (7h–22h) com os jogos oficiais em cada quadra, por categoria, e a hora
-  atual no dia de hoje; dias anteriores recolhidos. Sem janelas livres nem alertas de folga, que são da visão do
+  atual no dia de hoje; dias anteriores recolhidos; horários bloqueados como "Ocupado". Cor = categoria (A violeta, B
+  verde-água); a quadra é identificada pela linha, para não confundir com o azul/laranja das quadras na chave. Sem janelas livres nem alertas de folga, que são da visão do
   organizador (fica fora do repositório). A barra usa 1h30 por jogo só para o desenho (`src/lib/courts.js`).
 
 ## Resultados e grade do Master (`public/data/master.json`)
@@ -23,6 +24,8 @@ Fonte do site (lido do GitHub, como os demais dados: **lançar resultado ou muda
 - `jogadores`: os 16 classificados na ordem final (índice 0 = 1º). A = 1º–8º, B = 9º–16º; confrontos fixos em `src/lib/schedule.js`.
 - `jogos.A1`…`B7`: `data` (AAAA-MM-DD), `hora`, `quadra` (`tucano` | `beija`) e, depois do jogo, `vencedor` (nome igual ao
   de `jogadores`), `placar` do ponto de vista do vencedor (`"6/3 6/2"`, `"7/6(4) 3/6 10/8"`) e `wo: true` para W.O.
+- `bloqueios`: horários em que a quadra está ocupada por outro uso (`data`, `quadra`, `inicio`, `fim`). Aparecem só como
+  "Ocupado · indisponível", sem motivo; o teste impede jogo marcado dentro de um bloqueio.
 - Atualize também `atualizadoEm` (aparece no topo). `npm test` confere o arquivo: nomes, vencedor no jogo, quadra sem
   dois jogos ao mesmo tempo e semis depois das quartas.
 - O Letzplay (`letzplay.me/places/ibiaram/tourneys/73935`, torneios 499492 e 499493) não tem leitura automática das

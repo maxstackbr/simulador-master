@@ -37,6 +37,16 @@ describe('master.json', () => {
       for (const b of all)
         if (a !== b && a.quadra === b.quadra) expect(Math.abs(start(a) - start(b)) >= DUR, `${a.id} x ${b.id}`).toBe(true)
   })
+  it('bloqueios válidos e sem jogo no horário ocupado', () => {
+    for (const b of master.bloqueios ?? []) {
+      expect(COURTS[b.quadra], JSON.stringify(b)).toBeDefined()
+      expect(dayLabel(b.data)).not.toBe('')
+      const [ini, fim] = [b.inicio, b.fim].map((t) => start({ data: b.data, hora: t }))
+      expect(fim).toBeGreaterThan(ini)
+      for (const m of all.filter((x) => x.quadra === b.quadra))
+        expect(start(m) + DUR <= ini || start(m) >= fim, `${m.id} cai no bloqueio ${b.data} ${b.inicio}–${b.fim}`).toBe(true)
+    }
+  })
   it('semis e finais começam depois dos jogos que as alimentam', () => {
     for (const m of all.filter((x) => x.from))
       for (const id of m.from) expect(start(m) - (start(byId[id]) + DUR), `${id} -> ${m.id}`).toBeGreaterThanOrEqual(0)

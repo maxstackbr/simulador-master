@@ -1,5 +1,5 @@
 {
-  "descricao": "Chaves do Master Ibi Aram 2026. jogadores = classificação final (índice 0 = 1º). Em jogos: data AAAA-MM-DD, hora, quadra (tucano | beija), e, quando jogado, vencedor (nome exatamente como em jogadores), placar do ponto de vista do vencedor (\"6/3 6/2\", tie-break como \"7/6(4)\") e wo: true para W.O.",
+  "descricao": "Chaves do Master Ibi Aram 2026. jogadores = classificação final (índice 0 = 1º). Em jogos: data AAAA-MM-DD, hora, quadra (tucano | beija), e, quando jogado, vencedor (nome exatamente como em jogadores), placar do ponto de vista do vencedor (\"6/3 6/2\", tie-break como \"7/6(4)\") e wo: true para W.O. Em bloqueios: horários de quadra ocupados (não disponíveis para o Master), mostrados só como \"Ocupado\".",
   "atualizadoEm": "2026-12-11T16:30:00-03:00",
   "fonte": "https://letzplay.me/places/ibiaram/tourneys/73935",
   "jogadores": [
@@ -19,6 +19,9 @@
     "Lucas Claudio",
     "Alexandre Scarpato",
     "Hugo Branquinho"
+  ],
+  "bloqueios": [
+    { "data": "2026-12-12", "quadra": "beija", "inicio": "07:00", "fim": "09:00" }
   ],
   "jogos": {
     "A1": { "data": "2026-12-11", "hora": "07:00", "quadra": "tucano", "vencedor": "Ueslen Silva", "placar": "6/3 6/2" },

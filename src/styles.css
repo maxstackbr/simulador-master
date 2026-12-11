@@ -21,7 +21,7 @@
   --beija: #d97a1a;
   --beija-bg: #ffe6cc;
   --win: #0b7a93;
-  --cat-a: #257de0;
+  --cat-a: #6a4ce2;
   --cat-b: #00b894;
   color-scheme: light;
 }
@@ -43,7 +43,7 @@
   --beija: #ffb45c;
   --beija-bg: color-mix(in srgb, #ffb45c 14%, var(--surface-1));
   --win: #3dd6f5;
-  --cat-a: #338ced;
+  --cat-a: #9887ef;
   --cat-b: #00a888;
   color-scheme: dark;
 }
@@ -956,8 +956,6 @@ td.name {
 .cs-court {
   font-size: 0.8125rem;
   font-weight: 600;
-  border-left: 4px solid var(--court-color);
-  padding-left: 0.4rem;
 }
 .cs-track {
   position: relative;
@@ -1027,4 +1025,24 @@ td.name {
 .cs-past .cs-day {
   margin-top: 0.75rem;
   opacity: 0.75;
+}
+.cs-block {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(135deg, var(--surface-2) 0 5px, transparent 5px 10px);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.legend-block::before {
+  background: repeating-linear-gradient(135deg, var(--line) 0 3px, transparent 3px 6px);
+  border: 1px solid var(--line);
 }

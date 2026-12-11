@@ -72,7 +72,7 @@ export default function App() {
             <Bracket bracket={bracket} onPickWinner={setWinner} />
           </div>
         )}
-        {official && <CourtSchedule bracket={official} />}
+        {official && <CourtSchedule bracket={official} blocks={master.bloqueios ?? []} />}
       </main>
 
       <footer className="footer">

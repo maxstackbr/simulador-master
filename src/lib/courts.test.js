@@ -28,6 +28,19 @@ describe('courtDays', () => {
   })
 })
 
+describe('bloqueios', () => {
+  it('entram na quadra e no dia certos, inclusive em dia sem jogo', () => {
+    const blocks = [
+      { data: '2026-12-12', quadra: 'beija', inicio: '07:00', fim: '09:00' },
+      { data: '2026-12-14', quadra: 'tucano', inicio: '10:00', fim: '12:00' },
+    ]
+    const { upcoming } = courtDays(buildMaster({ jogadores: players, jogos }), '2026-12-12', blocks)
+    expect(upcoming[0].lanes.find((l) => l.court.id === 'beija').blocks).toEqual([{ start: 420, end: 540 }])
+    expect(upcoming[0].lanes.find((l) => l.court.id === 'tucano').blocks).toEqual([])
+    expect(upcoming.at(-1)).toMatchObject({ date: '2026-12-14', label: 'Seg 14/dez' })
+  })
+})
+
 describe('nowInBrasilia', () => {
   it('usa o fuso de Brasília', () => {
     expect(nowInBrasilia(new Date('2026-12-12T02:30:00Z'))).toEqual({ today: '2026-12-11', minutes: 23 * 60 + 30 })
