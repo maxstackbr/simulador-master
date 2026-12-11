@@ -106,8 +106,28 @@ test('tema: claro por padrão, alterna para escuro e lembra a escolha', async ({
 test('layout: sem rolagem horizontal da página e alvos de toque ≥ 44px', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   expect(overflow).toBe(false)
+  // no celular, conteúdo largo demais alarga o próprio viewport: compara com a largura da tela
+  expect(await page.evaluate(() => window.innerWidth)).toBe(page.viewportSize().width)
   for (const sel of ['.icon-btn', '.slot']) {
     const h = await page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().height)
     expect(h, sel).toBeGreaterThanOrEqual(44)
   }
+})
+
+test('jogos por quadra: só oficiais, sem janelas livres nem alertas, com dias anteriores recolhidos', async ({ page }) => {
+  // relógio fixo em sáb 12/dez 10h (Brasília)
+  await page.clock.setFixedTime(new Date('2026-12-12T13:00:00Z'))
+  await page.reload()
+  const sec = page.locator('#quadras')
+  await expect(sec.locator('h2')).toHaveText('Jogos por quadra')
+  await expect(sec.locator('> .cs-day .cs-day-title')).toHaveText(['Sáb 12/dez hoje', 'Dom 13/dez'])
+  const beija = sec.locator('> .cs-day').first().locator('.cs-lane').nth(1)
+  await expect(beija.locator('.cs-game strong')).toHaveText(['B1 · 09:00', 'B6 · 14:30', 'A6 · 16:00'])
+  await expect(sec.locator('.cs-now')).toHaveCount(2)
+  await expect(sec).not.toContainText('livre')
+  await expect(sec.locator('.cs-past .cs-day')).toHaveCount(4)
+  await expect(sec.locator('.cs-past .cs-day').first()).toBeHidden()
+  // simulação na chave não muda a grade por quadra
+  await match(page, 'B1').locator('.slot').nth(0).click()
+  await expect(sec.locator('> .cs-day').first().locator('.cs-lane').first().locator('.cs-game').nth(2)).toContainText('Venc. B1')
 })
