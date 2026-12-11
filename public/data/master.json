@@ -1,6 +1,6 @@
 {
   "descricao": "Chaves do Master Ibi Aram 2026. jogadores = classificação final (índice 0 = 1º). Em jogos: data AAAA-MM-DD, hora, quadra (tucano | beija), e, quando jogado, vencedor (nome exatamente como em jogadores), placar do ponto de vista do vencedor (\"6/3 6/2\", tie-break como \"7/6(4)\") e wo: true para W.O. Em bloqueios: horários de quadra ocupados (não disponíveis para o Master), mostrados só como \"Ocupado\".",
-  "atualizadoEm": "2026-12-11T16:30:00-03:00",
+  "atualizadoEm": "2026-12-11T17:30:00-03:00",
   "fonte": "https://letzplay.me/places/ibiaram/tourneys/73935",
   "jogadores": [
     "Ueslen Silva",
@@ -36,7 +36,7 @@
     "B3": { "data": "2026-12-12", "hora": "07:00", "quadra": "tucano" },
     "B4": { "data": "2026-12-12", "hora": "09:00", "quadra": "tucano" },
     "B5": { "data": "2026-12-12", "hora": "14:00", "quadra": "tucano" },
-    "B6": { "data": "2026-12-12", "hora": "14:30", "quadra": "beija" },
+    "B6": { "data": "2026-12-12", "hora": "14:00", "quadra": "beija" },
     "B7": { "data": "2026-12-13", "hora": "08:00", "quadra": "tucano" }
   }
 }
