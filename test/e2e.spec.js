@@ -114,22 +114,31 @@ test('layout: sem rolagem horizontal da página e alvos de toque ≥ 44px', asyn
   }
 })
 
-test('jogos por quadra: só oficiais, sem janelas livres nem alertas, com dias anteriores recolhidos', async ({ page }) => {
-  // relógio fixo em sáb 12/dez 10h (Brasília)
-  await page.clock.setFixedTime(new Date('2026-12-12T13:00:00Z'))
+test('jogos por quadra: agenda com uma coluna por quadra, só oficiais, sem janelas livres', async ({ page, isMobile }) => {
+  // relógio fixo em sáb 12/dez 9h30 (Brasília): B1 e B4 em andamento
+  await page.clock.setFixedTime(new Date('2026-12-12T12:30:00Z'))
   await page.reload()
   const sec = page.locator('#quadras')
   await expect(sec.locator('h2')).toHaveText('Jogos por quadra')
-  await expect(sec.locator('> .cs-day .cs-day-title')).toHaveText(['Sáb 12/dez hoje', 'Dom 13/dez'])
-  const beija = sec.locator('> .cs-day').first().locator('.cs-lane').nth(1)
-  await expect(beija.locator('.cs-game strong')).toHaveText(['B1 · 09:00', 'B6 · 14:30', 'A6 · 16:00'])
-  await expect(sec.locator('.cs-now')).toHaveCount(2)
+  await expect(sec.locator('.ag-cols b')).toHaveText(['Quadra Tucano', 'Quadra Beija-Flor'])
+  await expect(sec.locator('> .ag-day .ag-day-title')).toHaveText(['Sáb 12/dez hoje', 'Dom 13/dez'])
+  const sab = sec.locator('> .ag-day').first()
+  await expect(sab.locator('.ag-time')).toHaveText(['7h', '9h', '14h', '14h30', '16h'])
+  // 7h: B3 na Tucano e Beija-Flor ocupada
+  const r7 = sab.locator('.ag-row').first()
+  await expect(r7.locator('[data-court="tucano"] .ag-card')).toContainText('Marco Tempesta')
+  await expect(r7.locator('[data-court="beija"] .ag-block')).toContainText('Ocupado · indisponível')
+  await expect(r7.locator('[data-court="tucano"] .ag-card')).toHaveClass(/cs-cat-B/)
+  // 9h: em andamento
+  await expect(sab.locator('.ag-live')).toHaveCount(2)
+  await expect(sab.locator('.ag-row').nth(1).locator('[data-court="beija"] .ag-now')).toHaveText('em andamento')
   await expect(sec).not.toContainText('livre')
-  await expect(beija.locator('.cs-block')).toHaveText('Ocupado')
-  await expect(beija.locator('.cs-game').first()).toHaveClass(/cs-cat-B/)
-  await expect(sec.locator('.cs-past .cs-day')).toHaveCount(4)
-  await expect(sec.locator('.cs-past .cs-day').first()).toBeHidden()
-  // simulação na chave não muda a grade por quadra
+  await expect(sec.locator('.cs-past .ag-day')).toHaveCount(4)
+  await expect(sec.locator('.cs-past .ag-day').first()).toBeHidden()
+  // simulação na chave não muda a agenda
   await match(page, 'B1').locator('.slot').nth(0).click()
-  await expect(sec.locator('> .cs-day').first().locator('.cs-lane').first().locator('.cs-game').nth(2)).toContainText('Venc. B1')
+  const tbd = sab.locator('.ag-row').nth(2).locator('[data-court="tucano"] .ag-tbd')
+  await expect(tbd).toContainText('B1')
+  await expect(tbd.locator(isMobile ? '.ag-short' : '.ag-long')).toBeVisible()
+  await expect(tbd.locator(isMobile ? '.ag-long' : '.ag-short')).toBeHidden()
 })

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { buildMaster } from './bracket.js'
-import { courtDays, nowInBrasilia } from './courts.js'
+import { agendaRows, courtDays, hourLabel, nowInBrasilia } from './courts.js'
 
 const players = Array.from({ length: 16 }, (_, i) => `P${i + 1}`)
 const jogos = {
@@ -35,9 +35,23 @@ describe('bloqueios', () => {
       { data: '2026-12-14', quadra: 'tucano', inicio: '10:00', fim: '12:00' },
     ]
     const { upcoming } = courtDays(buildMaster({ jogadores: players, jogos }), '2026-12-12', blocks)
-    expect(upcoming[0].lanes.find((l) => l.court.id === 'beija').blocks).toEqual([{ start: 420, end: 540 }])
+    expect(upcoming[0].lanes.find((l) => l.court.id === 'beija').blocks).toEqual([{ start: 420, end: 540, time: '07:00', until: '09:00' }])
     expect(upcoming[0].lanes.find((l) => l.court.id === 'tucano').blocks).toEqual([])
     expect(upcoming.at(-1)).toMatchObject({ date: '2026-12-14', label: 'Seg 14/dez' })
+  })
+})
+
+describe('agendaRows', () => {
+  it('uma linha por horário, com jogo, bloqueio ou vazio em cada quadra', () => {
+    const blocks = [{ data: '2026-12-12', quadra: 'tucano', inicio: '07:00', fim: '09:00' }]
+    const { upcoming } = courtDays(buildMaster({ jogadores: players, jogos }), '2026-12-12', blocks)
+    const rows = agendaRows(upcoming[0])
+    expect(rows.map((r) => r.time)).toEqual(['07:00', '09:00', '16:00'])
+    expect(rows[0].cells.map((c) => [c.court.id, c.block?.until ?? null, c.game?.id ?? null])).toEqual([['tucano', '09:00', null], ['beija', null, null]])
+    expect(rows[1].cells[1].game).toMatchObject({ id: 'B1', seeds: [9, 16] })
+  })
+  it('hourLabel', () => {
+    expect(['07:00', '14:30', '10:00'].map(hourLabel)).toEqual(['7h', '14h30', '10h'])
   })
 })
 
