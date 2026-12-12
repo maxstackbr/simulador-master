@@ -1,3 +1,5 @@
+import Weather from './Weather.jsx'
+
 export default function Match({ match, onPickWinner }) {
   const court = match.court ?? { id: 'none', name: '' }
   const hasScore = match.slots.some((s) => s.games.length > 0)
@@ -8,7 +10,10 @@ export default function Match({ match, onPickWinner }) {
         <span className="match-time">
           <span className="match-num">Jogo {match.number}</span> · {[match.day, match.time].filter(Boolean).join(' · ')}
         </span>
-        <span className="match-court" title={court.name}>{court.short}</span>
+        <span className="match-side">
+          <Weather date={match.date} time={match.time} done={match.official} />
+          <span className="match-court" title={court.name}>{court.short}</span>
+        </span>
       </header>
       {match.slots.map((slot, i) => {
         const p = slot.player

@@ -1101,3 +1101,39 @@ td.name {
     font-size: 0.8125rem;
   }
 }
+
+/* Previsão do tempo (Open-Meteo) nos jogos ainda não jogados */
+.match-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wx {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: help;
+}
+.wx-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.wx-temp {
+  color: var(--text);
+}
+.wx-rain {
+  font-size: 0.6875rem;
+}
+.ag-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.ag-id .wx {
+  font-size: 0.6875rem;
+}

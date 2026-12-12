@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import Bracket from './components/Bracket.jsx'
 import SimulationBar from './components/SimulationBar.jsx'
 import CourtSchedule from './components/CourtSchedule.jsx'
+import { ForecastProvider } from './components/Weather.jsx'
 
 const BASE = import.meta.env.BASE_URL
 // Em produção os dados vêm do GitHub (sem deploy a cada resultado); em dev, da pasta public/data.
@@ -57,6 +58,7 @@ export default function App() {
     <div className="app">
       <Header updatedAt={master?.atualizadoEm} />
 
+      <ForecastProvider>
       <main className="container">
         {error && <div className="alert">{error}</div>}
         {bracket && (
@@ -74,6 +76,7 @@ export default function App() {
         )}
         {official && <CourtSchedule bracket={official} blocks={master.bloqueios ?? []} />}
       </main>
+      </ForecastProvider>
 
       <footer className="footer">
         <p>Torneio Master Ibi Aram 2026 · Residencial Ibi Aram 1 · Quadras Tucano e Beija-Flor</p>

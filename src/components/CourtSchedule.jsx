@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Weather from './Weather.jsx'
 import { agendaRows, courtDays, hourLabel, nowInBrasilia } from '../lib/courts.js'
 
 const ROUND = { 'Quartas de final': 'Quartas', Semifinais: 'Semifinal', Final: 'Final' }
@@ -23,7 +24,10 @@ function Game({ g, live }) {
         <span>
           <b className="ag-cat">Categoria {g.category}</b> · {final ? <b className="ag-fin">Final</b> : ROUND[g.round] ?? g.round}
         </span>
-        <span className="ag-id">{live ? <span className="ag-now">em andamento</span> : g.id}</span>
+        <span className="ag-id">
+          <Weather date={g.date} time={g.time} done={g.official} />
+          {live ? <span className="ag-now">em andamento</span> : g.id}
+        </span>
       </header>
       {g.players.map((name, i) => {
         const tbd = g.seeds[i] == null
