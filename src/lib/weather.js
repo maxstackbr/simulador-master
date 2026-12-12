@@ -1,9 +1,10 @@
 import { DURATION } from './courts.js'
 
 // Previsão do tempo por hora no Residencial Ibi Aram (CEP 13299-444, Av. Ibirapuera, Itupeva-SP).
+// Coordenada conferida no OpenStreetMap e na AwesomeAPI de CEP (a da BrasilAPI cai fora do condomínio).
 // Open-Meteo: gratuito, sem chave, com CORS; "best_match" escolhe o modelo mais preciso para o ponto
 // e cobre até 16 dias. https://open-meteo.com/en/docs
-export const LOCATION = { latitude: -23.1531, longitude: -47.0578 }
+export const LOCATION = { latitude: -23.1397, longitude: -47.0527 }
 
 export const FORECAST_URL =
   'https://api.open-meteo.com/v1/forecast?' +

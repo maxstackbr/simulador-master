@@ -14,8 +14,8 @@ const idx = indexForecast(data)
 
 describe('previsão do tempo', () => {
   it('consulta o ponto do Residencial Ibi Aram, por hora, no fuso de Brasília', () => {
-    expect(FORECAST_URL).toContain('latitude=-23.1531')
-    expect(FORECAST_URL).toContain('longitude=-47.0578')
+    expect(FORECAST_URL).toContain('latitude=-23.1397')
+    expect(FORECAST_URL).toContain('longitude=-47.0527')
     expect(FORECAST_URL).toContain('timezone=America%2FSao_Paulo')
   })
 
