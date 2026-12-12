@@ -1,6 +1,6 @@
 {
   "descricao": "Chaves do Master Ibi Aram 2026. jogadores = classificação final (índice 0 = 1º). Em jogos: data AAAA-MM-DD, hora, quadra (tucano | beija), e, quando jogado, vencedor (nome exatamente como em jogadores), placar do ponto de vista do vencedor (\"6/3 6/2\", tie-break como \"7/6(4)\") e wo: true para W.O. Em bloqueios: horários de quadra ocupados (não disponíveis para o Master), mostrados só como \"Ocupado\".",
-  "atualizadoEm": "2026-12-11T19:54:00-03:00",
+  "atualizadoEm": "2026-12-12T10:30:00-03:00",
   "fonte": "https://letzplay.me/places/ibiaram/tourneys/73935",
   "jogadores": [
     "Ueslen Silva",
@@ -26,7 +26,7 @@
   "jogos": {
     "A1": { "data": "2026-12-11", "hora": "07:00", "quadra": "tucano", "vencedor": "Ueslen Silva", "placar": "6/3 6/2" },
     "A2": { "data": "2026-12-02", "hora": "20:00", "quadra": "tucano", "vencedor": "André Di Celio", "placar": "6/4 6/2" },
-    "A3": { "data": "2026-12-12", "hora": "08:30", "quadra": "tucano" },
+    "A3": { "data": "2026-12-12", "hora": "08:30", "quadra": "tucano", "vencedor": "João Andrade", "placar": "6/3 6/1" },
     "A4": { "data": "2026-12-07", "hora": "20:00", "quadra": "beija", "vencedor": "Franco Gonçales", "placar": "6/0 6/3" },
     "A5": { "data": "2026-12-12", "hora": "16:00", "quadra": "tucano" },
     "A6": { "data": "2026-12-12", "hora": "16:00", "quadra": "beija" },
