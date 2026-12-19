@@ -2,8 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { buildMaster } from './lib/bracket.js'
 import Header from './components/Header.jsx'
 import Bracket from './components/Bracket.jsx'
-import SimulationBar from './components/SimulationBar.jsx'
-import CourtSchedule from './components/CourtSchedule.jsx'
 import { ForecastProvider } from './components/Weather.jsx'
 import Finance from './components/Finance.jsx'
 
@@ -50,8 +48,6 @@ export default function App() {
   }, [])
 
   const bracket = useMemo(() => (master ? buildMaster(master, winners) : null), [master, winners])
-  // A grade por quadra mostra só o oficial: a simulação não muda quem joga onde.
-  const official = useMemo(() => (master ? buildMaster(master) : null), [master])
 
   const setWinner = (matchId, name) =>
     setWinners((w) => {
@@ -69,19 +65,10 @@ export default function App() {
       <main className="container">
         {error && <div className="alert">{error}</div>}
         {bracket && (
-          <SimulationBar
-            playedCount={bracket.playedCount}
-            totalCount={bracket.totalCount}
-            simulatedCount={bracket.simulatedCount}
-            onReset={() => setWinners({})}
-          />
-        )}
-        {bracket && (
           <div id="chave">
             <Bracket bracket={bracket} onPickWinner={setWinner} />
           </div>
         )}
-        {official && <CourtSchedule bracket={official} blocks={master.bloqueios ?? []} />}
         <Finance contas={contas} />
       </main>
       </ForecastProvider>
