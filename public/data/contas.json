@@ -1,0 +1,23 @@
+{
+  "descricao": "Prestação de contas do Master Ibi Aram 2026 (aba Contas da planilha do torneio). Valores em reais. pagoPor indica de onde saiu o dinheiro. Totais e saldo são calculados pelo site a partir das linhas.",
+  "atualizadoEm": "2026-12-15",
+  "saldoCaixa": { "data": "2026-12-15", "valor": 664.44 },
+  "receitas": [
+    { "item": "Inscrições (37)", "valor": 5550.00 },
+    { "item": "Juros", "valor": 253.84 },
+    { "item": "Avulsos no churrasco (2)", "valor": 60.00 }
+  ],
+  "despesas": [
+    { "item": "Premiação", "valor": 3000.00, "pagoPor": "Caixa" },
+    { "item": "Churrasqueiros e acompanhamentos", "valor": 900.00, "pagoPor": "Caixa" },
+    { "item": "6 tubos de bolas Robin Soderling Black", "valor": 300.00, "pagoPor": "Caixa" },
+    { "item": "4 troféus em impressão 3D (23 cm)", "valor": 279.60, "pagoPor": "Caixa" },
+    { "item": "Toalhinhas personalizadas", "valor": 244.34, "pagoPor": "Caixa" },
+    { "item": "Placas do ranking", "valor": 119.80, "pagoPor": "Caixa" },
+    { "item": "Aluguel do quiosque", "valor": 105.00, "pagoPor": "Caixa" },
+    { "item": "Carvão", "valor": 100.00, "pagoPor": "Caixa" },
+    { "item": "Taxa anual Letzplay", "valor": 99.00, "pagoPor": "Caixa" },
+    { "item": "Sucos e águas (mercadinho)", "valor": 35.66, "pagoPor": "Caixa" },
+    { "item": "Taxa Letzplay do torneio", "valor": 16.00, "pagoPor": "Caixa" }
+  ]
+}
