@@ -5,6 +5,7 @@ import Bracket from './components/Bracket.jsx'
 import SimulationBar from './components/SimulationBar.jsx'
 import CourtSchedule from './components/CourtSchedule.jsx'
 import { ForecastProvider } from './components/Weather.jsx'
+import Finance from './components/Finance.jsx'
 
 const BASE = import.meta.env.BASE_URL
 // Em produção os dados vêm do GitHub (sem deploy a cada resultado); em dev, da pasta public/data.
@@ -25,6 +26,7 @@ export default function App() {
   const [master, setMaster] = useState(null)
   const [error, setError] = useState(null)
   const [winners, setWinners] = useState(loadWinners)
+  const [contas, setContas] = useState(null)
 
   useEffect(() => {
     try {
@@ -40,6 +42,11 @@ export default function App() {
       })
       .then(setMaster)
       .catch((e) => setError(e.message))
+    // Prestação de contas: opcional; se faltar, a seção só não aparece.
+    fetch(`${DATA}contas.json`, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(setContas)
+      .catch(() => {})
   }, [])
 
   const bracket = useMemo(() => (master ? buildMaster(master, winners) : null), [master, winners])
@@ -75,6 +82,7 @@ export default function App() {
           </div>
         )}
         {official && <CourtSchedule bracket={official} blocks={master.bloqueios ?? []} />}
+        <Finance contas={contas} />
       </main>
       </ForecastProvider>
 

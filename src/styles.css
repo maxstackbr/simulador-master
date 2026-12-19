@@ -1137,3 +1137,107 @@ td.name {
 .ag-id .wx {
   font-size: 0.6875rem;
 }
+
+/* Prestação de contas */
+.fin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.fin-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.fin-kpi span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.fin-kpi strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fin-kpi-saldo {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-1));
+}
+.fin-kpi-saldo strong {
+  color: var(--accent);
+}
+.fin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+.fin-block h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.fin-table th,
+.fin-table td {
+  padding: 0.45rem 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+  font-weight: 400;
+  background: none;
+  white-space: normal;
+  vertical-align: top;
+}
+.fin-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.fin-table tbody th {
+  padding-right: 1rem;
+}
+.fin-table tbody th span:first-child {
+  display: block;
+}
+.fin-bar {
+  display: block;
+  height: 4px;
+  margin-top: 0.3rem;
+  width: var(--w);
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--fc);
+  opacity: 0.7;
+}
+.fin-in { --fc: var(--cat-b); }
+.fin-out { --fc: var(--beija); }
+.fin-table .fin-num {
+  text-align: right;
+  padding-left: 0.5rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fin-table tfoot th,
+.fin-table tfoot td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.fin-note {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
