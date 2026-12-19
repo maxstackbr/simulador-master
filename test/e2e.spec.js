@@ -27,7 +27,7 @@ test('chaves fixas A e B, sem tabela de ranking', async ({ page }) => {
   expect(await names(page, 'B2')).toEqual(['Henrique Carelli', 'Sergio Trevisan'])
   expect(await names(page, 'B3')).toEqual(['Marco Tempesta', 'Alexandre Scarpato'])
   expect(await names(page, 'B4')).toEqual(['Douglas Kuada', 'Lucas Claudio'])
-  await expect(page.locator('table')).toHaveCount(0)
+  await expect(page.locator('#chave table')).toHaveCount(0)
   await expect(page.locator('select')).toHaveCount(0)
 })
 
@@ -48,10 +48,9 @@ test('resultado oficial: placar por set, vencedor avança e o jogo fica travado'
   expect(await names(page, 'A5')).toEqual(['Ueslen Silva', 'André Di Celio'])
   expect(await names(page, 'A6')).toEqual(['Vencedor do jogo 3', 'Franco Gonçales'])
   expect(await names(page, 'B5')).toEqual(['Vencedor do jogo 1', 'Henrique Carelli'])
-  await expect(page.locator('.simbar')).toContainText('4 de 14 jogos com resultado oficial')
 })
 
-test('simulação: vencedor avança até a final, aparece como campeão simulado e pode ser limpa', async ({ page }) => {
+test('simulação: vencedor avança até a final, aparece como campeão simulado e pode ser desfeita', async ({ page }) => {
   await match(page, 'A3').locator('.slot').nth(1).click() // Fabrício
   expect(await names(page, 'A6')).toEqual(['Fabrício Costa', 'Franco Gonçales'])
   await expect(match(page, 'A3').locator('.match-note')).toContainText('Simulado')
@@ -60,22 +59,18 @@ test('simulação: vencedor avança até a final, aparece como campeão simulado
   await match(page, 'A7').locator('.slot').nth(0).click()
   await expect(page.locator('.category-A .champion')).toContainText('André Di Celio')
   await expect(page.locator('.category-A .champion')).toContainText('simulado')
-  await expect(page.locator('.simbar')).toContainText('4 resultados simulados')
   // tocar de novo desfaz; a semifinal perde o finalista simulado
   await match(page, 'A3').locator('.slot').nth(1).click()
   expect(await names(page, 'A6')).toEqual(['Vencedor do jogo 3', 'Franco Gonçales'])
   await expect(page.locator('.category-A .champion')).toHaveCount(0)
   // semifinal da B não jogável antes das quartas
   await expect(match(page, 'B5').locator('.slot').first()).toBeDisabled()
-  await page.click('button:has-text("Limpar simulação")')
-  await expect(page.locator('.match-simulated')).toHaveCount(0)
 })
 
 test('simulação sobrevive ao recarregar', async ({ page }) => {
   await match(page, 'B1').locator('.slot').nth(0).click()
   await page.reload()
   await expect(match(page, 'B1').locator('.slot-winner .slot-name')).toHaveText('Thiago Atilio')
-  await expect(page.locator('.simbar')).toContainText('1 resultado simulado')
 })
 
 test('data da última atualização dos resultados em destaque', async ({ page }) => {
@@ -114,31 +109,15 @@ test('layout: sem rolagem horizontal da página e alvos de toque ≥ 44px', asyn
   }
 })
 
-test('jogos por quadra: agenda com uma coluna por quadra, só oficiais, sem janelas livres', async ({ page, isMobile }) => {
-  // relógio fixo em sáb 12/dez 9h30 (Brasília): B1 e B4 em andamento
-  await page.clock.setFixedTime(new Date('2026-12-12T12:30:00Z'))
-  await page.reload()
-  const sec = page.locator('#quadras')
-  await expect(sec.locator('h2')).toHaveText('Jogos por quadra')
-  await expect(sec.locator('.ag-cols b')).toHaveText(['Quadra Tucano', 'Quadra Beija-Flor'])
-  await expect(sec.locator('> .ag-day .ag-day-title')).toHaveText(['Sáb 12/dez hoje', 'Dom 13/dez'])
-  const sab = sec.locator('> .ag-day').first()
-  await expect(sab.locator('.ag-time')).toHaveText(['7h', '9h', '14h', '14h30', '16h'])
-  // 7h: B3 na Tucano e Beija-Flor ocupada
-  const r7 = sab.locator('.ag-row').first()
-  await expect(r7.locator('[data-court="tucano"] .ag-card')).toContainText('Marco Tempesta')
-  await expect(r7.locator('[data-court="beija"] .ag-block')).toContainText('Ocupado · indisponível')
-  await expect(r7.locator('[data-court="tucano"] .ag-card')).toHaveClass(/cs-cat-B/)
-  // 9h: em andamento
-  await expect(sab.locator('.ag-live')).toHaveCount(2)
-  await expect(sab.locator('.ag-row').nth(1).locator('[data-court="beija"] .ag-now')).toHaveText('em andamento')
-  await expect(sec).not.toContainText('livre')
-  await expect(sec.locator('.cs-past .ag-day')).toHaveCount(4)
-  await expect(sec.locator('.cs-past .ag-day').first()).toBeHidden()
-  // simulação na chave não muda a agenda
-  await match(page, 'B1').locator('.slot').nth(0).click()
-  const tbd = sab.locator('.ag-row').nth(2).locator('[data-court="tucano"] .ag-tbd')
-  await expect(tbd).toContainText('B1')
-  await expect(tbd.locator(isMobile ? '.ag-short' : '.ag-long')).toBeVisible()
-  await expect(tbd.locator(isMobile ? '.ag-long' : '.ag-short')).toBeHidden()
+test('torneio encerrado: sem barra de simulação nem agenda por quadra', async ({ page }) => {
+  await expect(page.locator('.simbar')).toHaveCount(0)
+  await expect(page.locator('#quadras')).toHaveCount(0)
+})
+
+test('prestação de contas: totais e itens', async ({ page }) => {
+  const sec = page.locator('#contas')
+  await expect(sec.locator('h2')).toHaveText('Prestação de contas')
+  await expect(sec.locator('.fin-kpi strong')).toHaveText(['R$ 5.863,84', 'R$ 5.199,40', 'R$ 664,44'].map((v) => v.replace(' ', '\u00a0')))
+  await expect(sec.locator('.fin-out tbody tr')).toHaveCount(11)
+  await expect(sec.locator('.fin-out tbody tr').first()).toContainText('Premiação')
 })
