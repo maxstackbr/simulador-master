@@ -19,8 +19,7 @@ export default function Header({ updatedAt }) {
         <p className="eyebrow">Torneio de tênis · quartas de 02 a 12/dez · finais em 13 de dezembro de 2026</p>
         <h1>Master Ibi Aram 2026</h1>
         <p className="hero-sub">
-          Chaves das Categorias A e B com horários, quadras e resultados oficiais. Nos jogos que ainda vão acontecer,
-          toque no vencedor para simular quem avança até a final.
+          Torneio encerrado — confira os campeões das Categorias A e B, os placares oficiais e a prestação de contas.
         </p>
 
         {updatedAt && (
